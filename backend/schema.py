@@ -1,5 +1,6 @@
 from datetime import date
 from decimal import Decimal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -19,7 +20,7 @@ class InvoiceData(BaseModel):
 
 class Review(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    action: str = Field(pattern="^(approve|reject)$")
+    action: str = Field(pattern="^(approve|reject|save)$")
     reviewer: str = Field(min_length=2, max_length=100)
     note: str = Field(default="", max_length=2000)
     version: int

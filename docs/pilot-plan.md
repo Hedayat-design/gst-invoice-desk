@@ -1,13 +1,13 @@
 # From synthetic demo to a real workflow
 
-Current status: local prototype with synthetic agency purchase invoices. No business adoption, extraction accuracy, time savings or deployment outcomes have been measured yet.
+Current status: local prototype with vendor review, client billing, partial-payment tracking and synthetic agency data. The backend tests, frontend build, browser payment workflow and a live synthetic image-extraction smoke test passed. No business adoption, real-invoice accuracy, time savings or deployment outcomes have been measured yet.
 
 ## Agreed product direction
 
 Support both sides of agency finances in separate workflows:
 
 1. Vendor bills: intake, extraction, ledger comparison, exception review and approval. The current prototype covers this with synthetic data.
-2. Client receivables: client records, draft invoices with line items and currency, due dates, partial-payment entries, outstanding balances, and overdue status. This is planned, not implemented. Recording payment must not initiate a transfer or imply bank verification.
+2. Client receivables: client records, editable drafts, issuing/voiding, printing, partial-payment entries, reversals, outstanding balances, and overdue status. These are implemented locally. Recording payment never initiates a transfer or implies bank verification.
 
 Use the app's database as the initial tracking workspace. Keep CSV import/export as the first interchange format, then add adapters for whichever external accounting platform a pilot business actually uses. "Any platform" means extensible adapters, not a claim that every provider is already integrated.
 
@@ -15,7 +15,7 @@ Build receivables first with synthetic Indian and international clients. Keep ba
 
 Selected extraction model: `qwen/qwen3.8-27b:free`. OpenRouter's model page lists image input and JSON-schema structured outputs: https://openrouter.ai/qwen/qwen3.8-27b:free . Verify actual endpoint behavior using a locally configured key before claiming live extraction works. Keep free-only pricing constraints and never switch to a paid fallback automatically.
 
-Immediate user input needed: place the actual OpenRouter key in the ignored local `.env`. The supplied Python sample contains a placeholder, not a credential. The sample's second request also needs the Authorization header. Our single-pass invoice extractor does not need that follow-up conversation or stored reasoning details.
+The local OpenRouter key has been authenticated without displaying it. Qwen was rate limited during testing; a free-router fallback with a compatible schema successfully extracted a synthetic invoice image. Next input needed is representative anonymized agency invoices and actual accounting-export columns, to validate usefulness and accuracy.
 
 ## Discovery with your agency
 
@@ -27,7 +27,7 @@ Start with your own AI video editing and social growth agency as the discovery p
 - Which errors happen repeatedly? Ask for concrete examples rather than assumed pain points.
 - How long does one invoice take, including chasing missing fields?
 
-The current workflow handles domestic vendor purchases in INR. Revenue invoices to international clients, foreign currency costs, export/service classification, credit notes, GST return preparation, and tax eligibility decisions are separate scopes. Decide their treatment with the firm's accountant before adding rules. Sample tax values are illustrative, not tax advice or verified registrations.
+The vendor workflow handles domestic purchases in INR. Client billing supports multiple currencies with separate balances and manually verified tax amounts. Foreign-currency vendor costs, export/service classification, credit notes, GST return preparation, and tax eligibility decisions remain separate scopes. Decide their treatment with the firm's accountant before adding rules. Sample tax values are illustrative, not tax advice or verified registrations.
 
 ## Pilot milestones
 
