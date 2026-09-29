@@ -1,0 +1,50 @@
+[
+  {
+    "supplier_name": "Demo Brahmaputra Production",
+    "supplier_gstin": "18ABCDE1234F1Z5",
+    "invoice_number": "DEMO-101",
+    "invoice_date": "2026-09-01",
+    "taxable_value": "10000.00",
+    "cgst": "900.00",
+    "sgst": "900.00",
+    "igst": "0.00",
+    "total": "11800.00",
+    "currency": "INR"
+  },
+  {
+    "supplier_name": "Demo Tezpur Editing Studio",
+    "supplier_gstin": "18FGHIJ5678K1Z2",
+    "invoice_number": "DEMO-102",
+    "invoice_date": "2026-09-03",
+    "taxable_value": "5000.00",
+    "cgst": "450.00",
+    "sgst": "450.00",
+    "igst": "0.00",
+    "total": "5900.00",
+    "currency": "INR"
+  },
+  {
+    "supplier_name": "Demo Assam Creative Supplies",
+    "supplier_gstin": null,
+    "invoice_number": "DEMO-103",
+    "invoice_date": "2026-09-05",
+    "taxable_value": "2000.00",
+    "cgst": "180.00",
+    "sgst": "180.00",
+    "igst": "0.00",
+    "total": "2360.00",
+    "currency": "INR"
+  },
+  {
+    "supplier_name": "Demo Guwahati Sound Studio",
+    "supplier_gstin": "18KLMNO9012P1Z8",
+    "invoice_number": "DEMO-104",
+    "invoice_date": "2026-09-07",
+    "taxable_value": "8000.00",
+    "cgst": "720.00",
+    "sgst": "720.00",
+    "igst": "0.00",
+    "total": "9440.00",
+    "currency": "INR"
+  }
+]
