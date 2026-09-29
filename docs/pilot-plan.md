@@ -2,6 +2,21 @@
 
 Current status: local prototype with synthetic agency purchase invoices. No business adoption, extraction accuracy, time savings or deployment outcomes have been measured yet.
 
+## Agreed product direction
+
+Support both sides of agency finances in separate workflows:
+
+1. Vendor bills: intake, extraction, ledger comparison, exception review and approval. The current prototype covers this with synthetic data.
+2. Client receivables: client records, draft invoices with line items and currency, due dates, partial-payment entries, outstanding balances, and overdue status. This is planned, not implemented. Recording payment must not initiate a transfer or imply bank verification.
+
+Use the app's database as the initial tracking workspace. Keep CSV import/export as the first interchange format, then add adapters for whichever external accounting platform a pilot business actually uses. "Any platform" means extensible adapters, not a claim that every provider is already integrated.
+
+Build receivables first with synthetic Indian and international clients. Keep balances separate by currency; do not total INR and USD together or infer exchange rates. Configure invoice/tax treatment only after business details and accountant requirements are known. Sending invoices or payment reminders requires a separate explicitly authorized communication workflow.
+
+Selected extraction model: `qwen/qwen3.8-27b:free`. OpenRouter's model page lists image input and JSON-schema structured outputs: https://openrouter.ai/qwen/qwen3.8-27b:free . Verify actual endpoint behavior using a locally configured key before claiming live extraction works. Keep free-only pricing constraints and never switch to a paid fallback automatically.
+
+Immediate user input needed: place the actual OpenRouter key in the ignored local `.env`. The supplied Python sample contains a placeholder, not a credential. The sample's second request also needs the Authorization header. Our single-pass invoice extractor does not need that follow-up conversation or stored reasoning details.
+
 ## Discovery with your agency
 
 Start with your own AI video editing and social growth agency as the discovery partner. Observe how someone receives, checks and records vendor bills today. Ask:
