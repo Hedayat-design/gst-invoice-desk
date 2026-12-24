@@ -1,45 +1,49 @@
-# From synthetic demo to a real workflow
+# Pilot plan: from synthetic demo to a real workflow
 
-Current status: local prototype with vendor review, client billing, partial-payment tracking and synthetic agency data. The backend tests, frontend build, browser payment workflow and a live synthetic image-extraction smoke test passed. No business adoption, real-invoice accuracy, time savings or deployment outcomes have been measured yet.
+## Where it stands
 
-## Agreed product direction
+GST Desk is a local prototype with synthetic data. It covers vendor bill review, client billing and part payments. The backend tests, frontend build and browser payment workflow passed during development.
 
-Support both sides of agency finances in separate workflows:
+Extraction has only had a smoke test: one synthetic invoice image was read successfully. The first-choice model, `qwen/qwen3.8-27b:free`, was rate limited at the time, so the free fallback router handled it.
 
-1. Vendor bills: intake, extraction, ledger comparison, exception review and approval. The current prototype covers this with synthetic data.
-2. Client receivables: client records, editable drafts, issuing/voiding, printing, partial-payment entries, reversals, outstanding balances, and overdue status. These are implemented locally. Recording payment never initiates a transfer or implies bank verification.
+I have not yet measured accuracy on real invoices, time saved or adoption.
 
-Use the app's database as the initial tracking workspace. Keep CSV import/export as the first interchange format, then add adapters for whichever external accounting platform a pilot business actually uses. "Any platform" means extensible adapters, not a claim that every provider is already integrated.
+## Scope
 
-Build receivables first with synthetic Indian and international clients. Keep balances separate by currency; do not total INR and USD together or infer exchange rates. Configure invoice/tax treatment only after business details and accountant requirements are known. Sending invoices or payment reminders requires a separate explicitly authorized communication workflow.
+The app keeps two workflows separate:
 
-Selected extraction model: `qwen/qwen3.8-27b:free`. OpenRouter's model page lists image input and JSON-schema structured outputs: https://openrouter.ai/qwen/qwen3.8-27b:free . Verify actual endpoint behavior using a locally configured key before claiming live extraction works. Keep free-only pricing constraints and never switch to a paid fallback automatically.
+1. **Vendor bills:** intake, extraction, ledger comparison, exception review and approval. Domestic purchases in INR only.
+2. **Client invoices:** client records, drafts, issuing, voiding, printing, part payments, reversals and overdue balances, in several currencies.
 
-The local OpenRouter key has been authenticated without displaying it. Qwen was rate limited during testing; a free-router fallback with a compatible schema successfully extracted a synthetic invoice image. Next input needed is representative anonymized agency invoices and actual accounting-export columns, to validate usefulness and accuracy.
+Decisions behind that scope:
 
-## Discovery with your agency
+- **CSV first.** Import and export use CSV. I will add an adapter for an accounting platform once a pilot business shows which one it uses.
+- **Currencies stay separate.** INR and USD balances are never added together, and no exchange rate is assumed.
+- **The app never moves money.** Recording a payment is bookkeeping only; it doesn't start or verify a bank transfer.
+- **Free models only.** The app never switches to a paid model by itself.
+- **Tax rules wait for an accountant.** Tax amounts are entered and checked by hand. Foreign vendor costs, credit notes, GST returns and tax eligibility are out of scope until an accountant has advised on them.
 
-Start with your own AI video editing and social growth agency as the discovery partner. Observe how someone receives, checks and records vendor bills today. Ask:
+## Discovery
 
-- How many Indian supplier invoices arrive each month, and through which channels?
-- Who verifies them, who pays them, and who resolves missing information?
-- Which ledger export is actually available? Obtain the column names and one anonymized example.
-- Which errors happen repeatedly? Ask for concrete examples rather than assumed pain points.
+I plan to start with my own video editing and social growth agency. I will watch how vendor bills are received, checked and recorded today, and ask:
+
+- How many supplier invoices arrive each month, and through which channels?
+- Who checks them, who pays them, and who chases missing information?
+- Which ledger export is available? I need its column names and one anonymized example.
+- Which errors keep happening? I want real examples, not assumed pain points.
 - How long does one invoice take, including chasing missing fields?
 
-The vendor workflow handles domestic purchases in INR. Client billing supports multiple currencies with separate balances and manually verified tax amounts. Foreign-currency vendor costs, export/service classification, credit notes, GST return preparation, and tax eligibility decisions remain separate scopes. Decide their treatment with the firm's accountant before adding rules. Sample tax values are illustrative, not tax advice or verified registrations.
+## Milestones
 
-## Pilot milestones
+1. Work through the four synthetic cases and note any friction in the review screen.
+2. Get the owner's permission to send a small anonymized invoice set to the model provider, after reviewing its data policy.
+3. Run 20 representative invoices and compare every extracted field with human-checked values. Unreadable and failed invoices count in the results.
+4. Adapt the ledger import to the real Excel or Tally export. Confirm matching keys, dates, rounding tolerance and whether invoice numbers repeat across financial years.
+5. Run the tool beside the existing process for a week, recording review time and corrections. The existing books stay the official record.
+6. Add WhatsApp Business intake once account access is available, with signed webhooks, replay protection, retries and a failure queue.
+7. Before hosting it for several users, add individual accounts and roles, database migrations, tested backups, upload and rate limits, retention rules and monitoring.
 
-1. Exercise the four synthetic cases and record friction in the review screen.
-2. Obtain the owner's permission to process a small anonymized invoice set with the selected model provider. Review its data policy before using actual documents.
-3. Configure an OpenRouter key locally, run 20 representative invoices, and compare every extracted field against human-labelled truth. Keep unreadable and failed cases in the denominator.
-4. Adapt the ledger importer to the actual Excel/Tally export. Preserve original rows and confirm matching keys, dates, rounding tolerance, and whether invoice numbers repeat across financial years.
-5. Run the tool alongside the existing workflow for a week. Record review time and corrections; do not replace bookkeeping records yet.
-6. Add direct WhatsApp Business intake only after business account access is available: signed webhooks, permitted media retrieval, replay protection, durable jobs, retries, and a failure queue.
-7. Before a hosted multi-user pilot, add individual identities/roles, secure deployment, database migrations, backups with a restore test, upload/rate limits at the proxy, retention rules, monitoring and accounting-period boundaries.
-
-## Evidence to collect
+## What I will measure
 
 | Measure | How to calculate |
 | --- | --- |
@@ -50,4 +54,4 @@ The vendor workflow handles domestic purchases in INR. Client billing supports m
 | Reliability | Successful extraction attempts / all attempts, including quota failures |
 | Adoption | Invoices actually reviewed / invoices eligible for the pilot |
 
-Keep dates, sample sizes, screenshots, anonymized traces and owner feedback. Describe this as a real deployment only after someone uses it in their actual work. Avoid invented impact numbers.
+I will publish results with dates and sample sizes, and call this a deployment only once someone uses it in their actual work.

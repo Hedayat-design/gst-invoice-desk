@@ -1,6 +1,22 @@
-# FDE Portfolio Project 1
+# GST Desk
 
-**GST Desk** — vendor invoice review and client billing for an AI video editing/social media agency. All sample entities, invoices and payments are synthetic.
+**Check supplier invoices against your ledger, with a person approving every one.**
+
+![GST Desk overview screen with vendor reviews, exceptions, client invoices and outstanding balances](docs/gst-desk-preview.png)
+
+## The problem
+
+A small agency in India gets supplier invoices as photos and PDFs. Someone has to type in the details, check the GSTIN and tax, and compare each one with the ledger. Mistakes such as a missing GSTIN, a wrong total or a duplicate are easy to miss by hand.
+
+GST Desk reads the invoice, compares it with the ledger and explains what doesn't match. A person then corrects, approves or rejects it. It also tracks the other side of the agency's money: client invoices, part payments and overdue balances.
+
+```
+Photo / PDF / manual entry -> extract fields -> compare with ledger -> flag exceptions -> human review -> approved CSV
+```
+
+**Built with:** FastAPI, Next.js, SQLite or Postgres, and OpenRouter for extraction.
+
+**Status:** a working local prototype. Every company, invoice and payment in it is synthetic. No business uses it yet, and accuracy on real invoices has not been measured. The [pilot plan](docs/pilot-plan.md) covers how I intend to test it.
 
 ## What works in this version
 
@@ -101,3 +117,7 @@ The 21 backend tests cover vendor matching/review/export, manual drafts, ledger 
 Frontend formatting: `cd web; npx prettier --write app components lib`. Python formatting: install Ruff in the local virtual environment, then run `python -m ruff format backend` and `python -m ruff check backend`. Formatter tools are for development, not required to run the app.
 
 See [the pilot plan](docs/pilot-plan.md) for discovery questions, deployment gaps and how to measure actual business impact.
+
+## Licence
+
+[MIT](LICENSE)
